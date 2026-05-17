@@ -1,0 +1,15 @@
+#PersistentVolumeClaim
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql
+  namespace: expense
+spec:
+  storageClassName: "expense-ebs" # Specify the StorageClass name
+  #volumeName: ebs-dynamic-pv # Specify the name of the PersistentVolume to bind to the claim
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 4Gi
+---

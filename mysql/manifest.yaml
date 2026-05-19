@@ -13,52 +13,52 @@ spec:
     requests:
       storage: 4Gi
 ---
-# # stsatefulset 
-# apiVersion: apps/v1
-# kind: StatefulSet
-# metadata:
-#   name: mysql
-#   namespace: expense
-# spec:
-#   selector:
-#     matchLabels:
-#     # has to match .spec.template.metadata.labels
-#       component: mysql
-#       project: expense
-#       tier: db # has to match .spec.template.metadata.labels
-#   serviceName: "mysql-headless"
-#   replicas: 2 # by default is 1
-#   template:
-#     metadata:
-#       labels:
-#         # has to match .spec.selector.matchLabels
-#         component: mysql
-#         project: expense
-#         tier: db 
-#     spec:
-#       containers:
-#       - name: mysql
-#         image: aravind19981999/mysql-db:v1.0 
-#         imagePullPolicy: Always 
-#         volumeMounts:
-#         - name: mysql
-#           mountPath: /var/lib/mysql
-#   # pvc declaration in the statefulset
-#   volumeClaimTemplates: # it is mandatory to use volumeClaimTemplates for statefulset to create pvc for each pod in the statefulset
-#     - metadata:
-#         name: mysql # this name will be used in the volumeMounts
-#       spec:
-#          accessModes: [ "ReadWriteOnce" ]
-#           storageClassName: "expense-ebs" # Specify the StorageClass name
-#           resources:
-#             requests:
-#               storage: 1Gi       
-#       nodeSelector:
-#         topology.kubernetes.io/zone: us-east-1a   
-#       volumes:
-#        - name: mysql
-#          persistentVolumeClaim:
-#          claimName: mysql
+# stsatefulset 
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+  namespace: expense
+spec:
+  selector:
+    matchLabels:
+    # has to match .spec.template.metadata.labels
+      component: mysql
+      project: expense
+      tier: db # has to match .spec.template.metadata.labels
+  serviceName: "mysql-headless"
+  replicas: 2 # by default is 1
+  template:
+    metadata:
+      labels:
+        # has to match .spec.selector.matchLabels
+        component: mysql
+        project: expense
+        tier: db 
+    spec:
+      containers:
+      - name: mysql
+        image: aravind19981999/mysql-db:v1.0 
+        imagePullPolicy: Always 
+        volumeMounts:
+        - name: mysql
+          mountPath: /var/lib/mysql
+  # pvc declaration in the statefulset
+  volumeClaimTemplates: # it is mandatory to use volumeClaimTemplates for statefulset to create pvc for each pod in the statefulset
+    - metadata:
+        name: mysql # this name will be used in the volumeMounts
+      spec:
+         accessModes: [ "ReadWriteOnce" ]
+          storageClassName: "expense-ebs" # Specify the StorageClass name
+          resources:
+            requests:
+              storage: 1Gi       
+      nodeSelector:
+        topology.kubernetes.io/zone: us-east-1a   
+      volumes:
+       - name: mysql
+         persistentVolumeClaim:
+         claimName: mysql
 # ---
 # # headless service for statefulset
 # apiVersion: v1
